@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>LifeHub Pro - Personal Life Operating System</title>
+  <!-- Material Symbols Icons -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Bengali:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ============================================================
+       DESIGN SYSTEM & CSS VARIABLES
+       ============================================================ */
+    :root {
+      --font-primary: 'Noto Sans Bengali', 'Inter', system-ui, -apple-system, sans-serif;
+      --bg-base: #0f172a;
+      --bg-surface: #1e293b;
+      --bg-surface-elevated: #334155;
+      --bg-glass: rgba(30, 41, 59, 0.7);
+      --border-color: rgba(255, 255, 255, 0.1);
+      
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-inverse: #0f172a;
+      
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-light: rgba(59, 130, 246, 0.15);
+      
+      --secondary: #8b5cf6;
+      --secondary-light: rgba(139, 92, 246, 0.15);
+      
+      --success: #10b981;
+      --success-light: rgba(16, 185, 129, 0.15);
+      
+      --warning: #f59e0b;
+      --warning-light: rgba(245, 158, 11, 0.15);
+      
+      --danger: #ef4444;
+      --danger-light: rgba(239, 68, 68, 0.15);
+      
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --radius-xl: 28px;
+      --radius-pill: 9999px;
+      
+      --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.2);
+      --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.3);
+      --shadow-glass: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+      
+      --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-slow: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      
+      --nav-height: 65px;
+      --header-height: 60px;
+    }
+
+    [data-theme="light"] {
+      --bg-base: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-surface-elevated: #f8fafc;
+      --bg-glass: rgba(255, 255, 255, 0.8);
+      --border-color: rgba(0, 0, 0, 0.08);
+      
+      --text-main: #0f172a;
+      --text-muted: #64748b;
+      --text-inverse: #ffffff;
+      
+      --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.04);
+      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.06);
+      --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.08);
+      --shadow-glass: 0 8px 32px 0 rgba(31, 38, 135, 0.07);
+    }
+
+    [data-theme="amoled"] {
+      --bg-base: #000000;
+      --bg-surface: #0a0a0a;
+      --bg-surface-elevated: #171717;
+      --bg-glass: rgba(10, 10, 10, 0.85);
+      --border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    /* Base Setup */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-primary);
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      overflow: hidden;
+      height: 100vh;
+      width: 100vw;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4, h5, h6 { font-weight: 600; line-height: 1.2; }
+    p, span, label { line-height: 1.4; }
+
+    /* Layout Components */
+    #app-header {
+      height: var(--header-height);
+      background: var(--bg-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+    }
+
+    .header-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    #main-content {
+      flex: 1;
+      margin-top: var(--header-height);
+      margin-bottom: var(--nav-height);
+      overflow-y: auto;
+      padding: 16px;
+      -webkit-overflow-scrolling: touch;
+      position: relative;
+    }
+
+    /* Bottom Navigation */
+    #bottom-nav {
+      height: var(--nav-height);
+      background: var(--bg-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.75rem;
+      gap: 4px;
+      width: 20%;
+      height: 100%;
+      transition: var(--transition-fast);
+      cursor: pointer;
+    }
+
+    .nav-item .material-symbols-rounded {
+      font-size: 24px;
+      transition: var(--transition-fast);
+    }
+
+    .nav-item.active {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .nav-item.active .material-symbols-rounded {
+      transform: translateY(-2px);
+      font-variation-settings: 'FILL' 1;
+    }
+
+    /* Floating Action Button */
+    .fab {
+      position: fixed;
+      bottom: calc(var(--nav-height) + 16px);
+      right: 16px;
+      width: 56px;
+      height: 56px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-lg);
+      border: none;
+      cursor: pointer;
+      z-index: 40;
+      transition: var(--transition-normal);
+    }
+
+    .fab:active { transform: scale(0.92); }
+
+    /* Glass Cards */
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition-normal);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Grid Layouts */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+
+    /* UI Controls */
+    .btn {
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      border: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: var(--transition-fast);
+      user-select: none;
+    }
+
+    .btn-primary { background: var(--primary); color: #ffffff; }
+    .btn-primary:active { background: var(--primary-hover); transform: scale(0.98); }
+    .btn-secondary { background: var(--secondary-light); color: var(--secondary); }
+    .btn-ghost { background: transparent; color: var(--text-main); }
+    .btn-icon { width: 40px; height: 40px; padding: 0; border-radius: var(--radius-pill); }
+
+    .input-group {
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .input-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .input-field {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface-elevated);
+      color: var(--text-main);
+      font-size: 0.95rem;
+      outline: none;
+      transition: var(--transition-fast);
+    }
+
+    .input-field:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-light);
+    }
+
+    /* Badge & Tag */
+    .badge {
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 0.75rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .badge-primary { background: var(--primary-light); color: var(--primary); }
+    .badge-success { background: var(--success-light); color: var(--success); }
+    .badge-warning { background: var(--warning-light); color: var(--warning); }
+    .badge-danger { background: var(--danger-light); color: var(--danger); }
+
+    /* Progress Bar & Ring */
+    .progress-bar-bg {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-surface-elevated);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      border-radius: var(--radius-pill);
+      transition: width var(--transition-normal);
+    }
+
+    /* Views Framework */
+    .view-page {
+      display: none;
+      animation: fadeIn var(--transition-normal);
+    }
+    .view-page.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Modal Sheet System */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition-normal);
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-sheet {
+      background: var(--bg-surface);
+      width: 100%;
+      max-width: 600px;
+      border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+      padding: 24px;
+      max-height: 85vh;
+      overflow-y: auto;
+      transform: translateY(100%);
+      transition: var(--transition-normal);
+      box-shadow: var(--shadow-glass);
+      border-top: 1px solid var(--border-color);
+    }
+
+    .modal-overlay.active .modal-sheet {
+      transform: translateY(0);
+    }
+
+    .sheet-handle {
+      width: 36px;
+      height: 4px;
+      background: var(--text-muted);
+      opacity: 0.4;
+      border-radius: var(--radius-pill);
+      margin: 0 auto 16px auto;
+    }
+
+    /* Toast Notification */
+    #toast-container {
+      position: fixed;
+      top: calc(var(--header-height) + 12px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+      width: 90%;
+      max-width: 400px;
+    }
+
+    .toast {
+      background: var(--bg-surface-elevated);
+      color: var(--text-main);
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      animation: toastIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(-20px) scale(0.9); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* List Items & Toggles */
+    .list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .list-item:last-child { border-bottom: none; }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 46px;
+      height: 24px;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; cursor: pointer; inset: 0;
+      background-color: var(--bg-surface-elevated);
+      transition: .3s; border-radius: 24px;
+      border: 1px solid var(--border-color);
+    }
+    .slider:before {
+      position: absolute; content: ""; height: 18px; width: 18px;
+      left: 2px; bottom: 2px; background-color: var(--text-muted);
+      transition: .3s; border-radius: 50%;
+    }
+    input:checked + .slider { background-color: var(--primary); }
+    input:checked + .slider:before { transform: translateX(22px); background-color: #ffffff; }
+
+    /* Tasbih Interactive Counter */
+    .tasbih-circle {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 20px auto;
+      color: #ffffff;
+      box-shadow: 0 10px 30px rgba(59, 130, 246, 0.4);
+      cursor: pointer;
+      transition: transform 0.1s active;
+    }
+    .tasbih-circle:active { transform: scale(0.94); }
+
+    /* Responsive Tweaks */
+    @media (min-width: 768px) {
+      #main-content { padding: 24px 40px; max-width: 1000px; margin-left: auto; margin-right: auto; }
+      #bottom-nav { max-width: 600px; left: 50%; transform: translateX(-50%); border-radius: var(--radius-pill) var(--radius-pill) 0 0; }
+      #app-header { padding: 0 40px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toast Container -->
+  <div id="toast-container"></div>
+
+  <!-- Header Bar -->
+  <header id="app-header">
+    <div class="header-title">
+      <span class="material-symbols-rounded">grid_view</span>
+      <span id="app-title-text">LifeHub Pro</span>
+    </div>
+    <div class="header-actions">
+      <button class="btn btn-ghost btn-icon" id="btn-lang-toggle" title="Switch Language">
+        <span class="material-symbols-rounded">translate</span>
+      </button>
+      <button class="btn btn-ghost btn-icon" id="btn-theme-toggle" title="Toggle Theme">
+        <span class="material-symbols-rounded">dark_mode</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main View Router Container -->
+  <main id="main-content">
+
+    <!-- 1. DASHBOARD VIEW -->
+    <section id="view-home" class="view-page active">
+      <!-- Welcome Banner -->
+      <div class="card" style="background: linear-gradient(135deg, rgba(59,130,246,0.2), rgba(139,92,246,0.2)); border: 1px solid rgba(59,130,246,0.3);">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+          <div>
+            <h2 id="dash-greeting" style="font-size: 1.3rem; margin-bottom: 4px;">...</h2>
+            <p id="dash-date" style="color: var(--text-muted); font-size: 0.85rem;">...</p>
+          </div>
+          <span class="badge badge-primary" id="dash-productivity-score">Score: 85%</span>
+        </div>
+      </div>
+
+      <!-- Quick Stats Overview -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title"><span class="material-symbols-rounded" style="color: var(--primary)">task_alt</span> <span data-i18n="today_tasks">আজকের টাস্ক</span></div>
+          <h2 id="dash-task-count" style="margin-top: 8px;">0 / 0</h2>
+          <p style="font-size: 0.75rem; color: var(--text-muted);" data-i18n="completed">সম্পন্ন হয়েছে</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><span class="material-symbols-rounded" style="color: var(--secondary)">local_fire_department</span> <span data-i18n="habit_streak">হ্যাবিট স্ট্রাইক</span></div>
+          <h2 id="dash-habit-streak" style="margin-top: 8px;">0 Days</h2>
+          <p style="font-size: 0.75rem; color: var(--text-muted);" data-i18n="active_habits">সক্রিয় অভ্যাসসমূহ</p>
+        </div>
+      </div>
+
+      <!-- Daily Progress Summary -->
+      <div class="card">
+        <div class="card-header">
+          <span class="card-title"><span class="material-symbols-rounded">analytics</span> <span data-i18n="daily_progress">দৈনিক অগ্রগতি</span></span>
+          <span id="dash-progress-percent" style="font-size: 0.85rem; font-weight: 600;">0%</span>
+        </div>
+        <div class="progress-bar-bg">
+          <div id="dash-progress-fill" class="progress-bar-fill" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Quick Actions Grid -->
+      <div class="card">
+        <div class="card-title" style="margin-bottom: 12px;"><span class="material-symbols-rounded">bolt</span> <span data-i18n="quick_actions">দ্রুত অ্যাকশন</span></div>
+        <div class="grid-4" style="text-align: center;">
+          <div onclick="ModalSystem.open('modal-task')" style="cursor: pointer;">
+            <div style="background: var(--primary-light); color: var(--primary); padding: 12px; border-radius: var(--radius-md); margin-bottom: 4px;">
+              <span class="material-symbols-rounded">add_task</span>
+            </div>
+            <span style="font-size: 0.75rem;" data-i18n="add_task">টাস্ক</span>
+          </div>
+          <div onclick="ModalSystem.open('modal-habit')" style="cursor: pointer;">
+            <div style="background: var(--secondary-light); color: var(--secondary); padding: 12px; border-radius: var(--radius-md); margin-bottom: 4px;">
+              <span class="material-symbols-rounded">repeat</span>
+            </div>
+            <span style="font-size: 0.75rem;" data-i18n="add_habit">অভ্যাস</span>
+          </div>
+          <div onclick="ModalSystem.open('modal-expense')" style="cursor: pointer;">
+            <div style="background: var(--danger-light); color: var(--danger); padding: 12px; border-radius: var(--radius-md); margin-bottom: 4px;">
+              <span class="material-symbols-rounded">payments</span>
+            </div>
+            <span style="font-size: 0.75rem;" data-i18n="add_expense">খরচ</span>
+          </div>
+          <div onclick="LifeHub.addWater(250)" style="cursor: pointer;">
+            <div style="background: var(--success-light); color: var(--success); padding: 12px; border-radius: var(--radius-md); margin-bottom: 4px;">
+              <span class="material-symbols-rounded">water_drop</span>
+            </div>
+            <span style="font-size: 0.75rem;">+250ml</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Motivational Quote -->
+      <div class="card" style="border-left: 4px solid var(--primary);">
+        <p id="dash-quote-text" style="font-style: italic; font-size: 0.9rem; margin-bottom: 6px;">"..."</p>
+        <p id="dash-quote-author" style="font-size: 0.75rem; color: var(--text-muted); text-align: right;">- ...</p>
+      </div>
+    </section>
+
+    <!-- 2. PLANNER & TASKS VIEW -->
+    <section id="view-planner" class="view-page">
+      <div class="card-header" style="margin-bottom: 16px;">
+        <h2><span data-i18n="tasks_and_planner">টাস্ক ও প্ল্যানার</span></h2>
+        <button class="btn btn-primary" onclick="ModalSystem.open('modal-task')">
+          <span class="material-symbols-rounded">add</span> <span data-i18n="add">যোগ করুন</span>
+        </button>
+      </div>
+      <div id="tasks-list">
+        <!-- Tasks rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- 3. GOALS & HABITS VIEW -->
+    <section id="view-goals" class="view-page">
+      <div class="card-header" style="margin-bottom: 16px;">
+        <h2><span data-i18n="habits_tracker">অভ্যাস ট্র্যাকার</span></h2>
+        <button class="btn btn-secondary" onclick="ModalSystem.open('modal-habit')">
+          <span class="material-symbols-rounded">add</span> <span data-i18n="add">নতুন অভ্যাস</span>
+        </button>
+      </div>
+      <div id="habits-list">
+        <!-- Habits rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- 4. FOCUS & POMODORO VIEW -->
+    <section id="view-focus" class="view-page">
+      <div class="card" style="text-align: center; padding: 32px 16px;">
+        <span class="badge badge-primary" id="pomodoro-mode-label" style="margin-bottom: 12px;">Focus Mode</span>
+        <h1 id="pomodoro-timer-display" style="font-size: 3.5rem; font-family: monospace; letter-spacing: 2px; margin: 16px 0;">25:00</h1>
+        <div style="display: flex; justify-content: center; gap: 12px;">
+          <button class="btn btn-primary" id="btn-pomo-start" onclick="PomodoroEngine.toggle()">
+            <span class="material-symbols-rounded">play_arrow</span> Start
+          </button>
+          <button class="btn btn-ghost" onclick="PomodoroEngine.reset()">
+            <span class="material-symbols-rounded">refresh</span> Reset
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MORE / UTILITIES HUB -->
+    <section id="view-more" class="view-page">
+      <h2 style="margin-bottom: 16px;" data-i18n="more_modules">আরও মডিউলসমূহ</h2>
+      
+      <div class="grid-2">
+        <div class="card" onclick="Navigation.switchTab('view-islamic')" style="cursor: pointer;">
+          <div class="card-title" style="color: var(--success);"><span class="material-symbols-rounded">mosque</span> ইসলামিক হাব</div>
+          <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">তাসবিহ, দোয়া ও আমল ট্র্যাকার</p>
+        </div>
+
+        <div class="card" onclick="Navigation.switchTab('view-finance')" style="cursor: pointer;">
+          <div class="card-title" style="color: var(--danger);"><span class="material-symbols-rounded">account_balance_wallet</span> আয়-ব্যয় ম্যানেজার</div>
+          <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">অফলাইন ফাইনান্স ট্র্যাকার</p>
+        </div>
+
+        <div class="card" onclick="Navigation.switchTab('view-health')" style="cursor: pointer;">
+          <div class="card-title" style="color: var(--primary);"><span class="material-symbols-rounded">favorite</span> হেলথ ও লাইফ কাউন্টার</div>
+          <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">পানি, ওয়েট ও বয়স ট্র্যাকার</p>
+        </div>
+
+        <div class="card" onclick="Navigation.switchTab('view-notes')" style="cursor: pointer;">
+          <div class="card-title" style="color: var(--warning);"><span class="material-symbols-rounded">edit_note</span> নোটস ও জার্নাল</div>
+          <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">ব্যক্তিগত লেখার স্থান</p>
+        </div>
+      </div>
+
+      <div class="card" onclick="Navigation.switchTab('view-settings')" style="cursor: pointer; margin-top: 12px;">
+        <div class="card-title"><span class="material-symbols-rounded">settings</span> সেটিং অ্যান্ড ব্যাকআপ</div>
+        <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">ডাটা ব্যাকআপ ও রিসেট সেটিংস</p>
+      </div>
+    </section>
+
+    <!-- SUB-VIEW: ISLAMIC HUB -->
+    <section id="view-islamic" class="view-page">
+      <div class="card-header" style="margin-bottom: 12px;">
+        <button class="btn btn-ghost btn-icon" onclick="Navigation.switchTab('view-more')"><span class="material-symbols-rounded">arrow_back</span></button>
+        <h2>ইসলামিক হাব</h2>
+        <div></div>
+      </div>
+
+      <div class="card" style="text-align: center;">
+        <h3>ডিজিটাল তাসবিহ</h3>
+        <div class="tasbih-circle" onclick="IslamicEngine.countTasbih()">
+          <span id="tasbih-count" style="font-size: 3rem; font-weight: 700;">0</span>
+          <span style="font-size: 0.8rem; opacity: 0.9;">টিপুন (Count)</span>
+        </div>
+        <button class="btn btn-ghost" onclick="IslamicEngine.resetTasbih()"><span class="material-symbols-rounded">restart_alt</span> রিসেট করুন</button>
+      </div>
+    </section>
+
+    <!-- SUB-VIEW: FINANCE HUB -->
+    <section id="view-finance" class="view-page">
+      <div class="card-header" style="margin-bottom: 12px;">
+        <button class="btn btn-ghost btn-icon" onclick="Navigation.switchTab('view-more')"><span class="material-symbols-rounded">arrow_back</span></button>
+        <h2>আয়-ব্যয় ম্যানেজার</h2>
+        <button class="btn btn-primary" onclick="ModalSystem.open('modal-expense')"><span class="material-symbols-rounded">add</span> যোগ করুন</button>
+      </div>
+
+      <div class="card">
+        <div class="card-title">মোট ব্যয়ের হিসাব</div>
+        <h2 id="finance-total-expense" style="color: var(--danger); margin-top: 8px;">৳ 0.00</h2>
+      </div>
+
+      <div id="expense-list"></div>
+    </section>
+
+    <!-- SUB-VIEW: HEALTH HUB -->
+    <section id="view-health" class="view-page">
+      <div class="card-header" style="margin-bottom: 12px;">
+        <button class="btn btn-ghost btn-icon" onclick="Navigation.switchTab('view-more')"><span class="material-symbols-rounded">arrow_back</span></button>
+        <h2>হেলথ ও লাইফ কাউন্টার</h2>
+        <div></div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span class="material-symbols-rounded" style="color: var(--primary)">water_drop</span> ওয়াটার ইনটেক (Water Log)</div>
+        <h2 id="health-water-display" style="margin: 10px 0;">0 / 2500 ml</h2>
+        <button class="btn btn-primary" onclick="LifeHub.addWater(250)">+250ml পান করুন</button>
+      </div>
+    </section>
+
+    <!-- SUB-VIEW: NOTES -->
+    <section id="view-notes" class="view-page">
+      <div class="card-header" style="margin-bottom: 12px;">
+        <button class="btn btn-ghost btn-icon" onclick="Navigation.switchTab('view-more')"><span class="material-symbols-rounded">arrow_back</span></button>
+        <h2>স্মার্ট নোটস</h2>
+        <button class="btn btn-primary" onclick="ModalSystem.open('modal-note')"><span class="material-symbols-rounded">add</span> নতুন নোট</button>
+      </div>
+      <div id="notes-list"></div>
+    </section>
+
+    <!-- SUB-VIEW: SETTINGS -->
+    <section id="view-settings" class="view-page">
+      <div class="card-header" style="margin-bottom: 12px;">
+        <button class="btn btn-ghost btn-icon" onclick="Navigation.switchTab('view-more')"><span class="material-symbols-rounded">arrow_back</span></button>
+        <h2>সেটিংস ও ডাটা ব্যাকআপ</h2>
+        <div></div>
+      </div>
+
+      <div class="card">
+        <div class="list-item">
+          <div>
+            <strong>অ্যাপ ল্যাঙ্গুয়েজ (Language)</strong>
+            <p style="font-size: 0.75rem; color: var(--text-muted);">বাংলা / English</p>
+          </div>
+          <button class="btn btn-secondary" id="btn-setting-lang">Toggle Language</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title" style="margin-bottom: 12px;">ডাটা ব্যাকআপ ও রিস্টোর</div>
+        <div style="display: flex; gap: 10px;">
+          <button class="btn btn-primary" onclick="StorageEngine.exportJSON()"><span class="material-symbols-rounded">download</span> এক্সপোর্ট ব্যাকআপ</button>
+          <button class="btn btn-secondary" onclick="document.getElementById('import-file-input').click()"><span class="material-symbols-rounded">upload</span> রিস্টোর ডাটা</button>
+          <input type="file" id="import-file-input" style="display: none;" onchange="StorageEngine.importJSON(event)">
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav id="bottom-nav">
+    <a class="nav-item active" onclick="Navigation.switchTab('view-home')">
+      <span class="material-symbols-rounded">home</span>
+      <span data-i18n="nav_home">হোম</span>
+    </a>
+    <a class="nav-item" onclick="Navigation.switchTab('view-planner')">
+      <span class="material-symbols-rounded">event_note</span>
+      <span data-i18n="nav_planner">প্ল্যানার</span>
+    </a>
+    <a class="nav-item" onclick="Navigation.switchTab('view-goals')">
+      <span class="material-symbols-rounded">track_changes</span>
+      <span data-i18n="nav_habits">অভ্যাস</span>
+    </a>
+    <a class="nav-item" onclick="Navigation.switchTab('view-focus')">
+      <span class="material-symbols-rounded">timer</span>
+      <span data-i18n="nav_focus">ফোকাস</span>
+    </a>
+    <a class="nav-item" onclick="Navigation.switchTab('view-more')">
+      <span class="material-symbols-rounded">widgets</span>
+      <span data-i18n="nav_more">আরও</span>
+    </a>
+  </nav>
+
+  <!-- MODAL SHEETS SYSTEM -->
+
+  <!-- Modal Task -->
+  <div class="modal-overlay" id="modal-task">
+    <div class="modal-sheet">
+      <div class="sheet-handle"></div>
+      <h3 style="margin-bottom: 16px;">নতুন টাস্ক যোগ করুন</h3>
+      <form onsubmit="LifeHub.saveTask(event)">
+        <div class="input-group">
+          <label class="input-label">টাস্ক শিরোনাম</label>
+          <input type="text" id="task-title-input" class="input-field" placeholder="যেমন: গণিত পড়া" required>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
+          <button type="button" class="btn btn-ghost" onclick="ModalSystem.close('modal-task')">বাতিল</button>
+          <button type="submit" class="btn btn-primary">সংরক্ষণ করুন</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Habit -->
+  <div class="modal-overlay" id="modal-habit">
+    <div class="modal-sheet">
+      <div class="sheet-handle"></div>
+      <h3 style="margin-bottom: 16px;">নতুন অভ্যাস তৈরি করুন</h3>
+      <form onsubmit="LifeHub.saveHabit(event)">
+        <div class="input-group">
+          <label class="input-label">অভ্যাসের নাম</label>
+          <input type="text" id="habit-title-input" class="input-field" placeholder="যেমন: ৩০ মিনিট বই পড়া" required>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
+          <button type="button" class="btn btn-ghost" onclick="ModalSystem.close('modal-habit')">বাতিল</button>
+          <button type="submit" class="btn btn-secondary">সংরক্ষণ করুন</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Expense -->
+  <div class="modal-overlay" id="modal-expense">
+    <div class="modal-sheet">
+      <div class="sheet-handle"></div>
+      <h3 style="margin-bottom: 16px;">খরচের এন্ট্রি</h3>
+      <form onsubmit="LifeHub.saveExpense(event)">
+        <div class="input-group">
+          <label class="input-label">বিবরণ</label>
+          <input type="text" id="expense-title-input" class="input-field" placeholder="যেমন: স্ন্যাক্স" required>
+        </div>
+        <div class="input-group">
+          <label class="input-label">পরিমাণ (৳)</label>
+          <input type="number" id="expense-amount-input" class="input-field" placeholder="0.00" required>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
+          <button type="button" class="btn btn-ghost" onclick="ModalSystem.close('modal-expense')">বাতিল</button>
+          <button type="submit" class="btn btn-primary">সংরক্ষণ করুন</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Note -->
+  <div class="modal-overlay" id="modal-note">
+    <div class="modal-sheet">
+      <div class="sheet-handle"></div>
+      <h3 style="margin-bottom: 16px;">নতুন নোট</h3>
+      <form onsubmit="LifeHub.saveNote(event)">
+        <div class="input-group">
+          <label class="input-label">শিরোনাম</label>
+          <input type="text" id="note-title-input" class="input-field" placeholder="নোটের নাম" required>
+        </div>
+        <div class="input-group">
+          <label class="input-label">বিবরণ</label>
+          <textarea id="note-body-input" class="input-field" style="height: 100px; resize: none;" placeholder="এখানে লিখুন..."></textarea>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px;">
+          <button type="button" class="btn btn-ghost" onclick="ModalSystem.close('modal-note')">বাতিল</button>
+          <button type="submit" class="btn btn-primary">সংরক্ষণ করুন</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       JAVASCRIPT CORE ARCHITECTURE
+       ============================================================ -->
+  <script>
+    /**
+     * LifeHub Pro Core Architecture
+     * Modular Vanilla ES2023 Architecture
+     */
+
+    // --- 1. LANGUAGE DICTIONARIES ---
+    const i18n = {
+      bn: {
+        app_title: "লাইফহাব প্রো",
+        nav_home: "হোম",
+        nav_planner: "প্ল্যানার",
+        nav_habits: "অভ্যাস",
+        nav_focus: "ফোকাস",
+        nav_more: "আরও",
+        today_tasks: "আজকের টাস্ক",
+        completed: "সম্পন্ন হয়েছে",
+        habit_streak: "হ্যাবিট স্ট্রাইক",
+        active_habits: "সক্রিয় অভ্যাসসমূহ",
+        daily_progress: "দৈনিক অগ্রগতি",
+        quick_actions: "দ্রুত অ্যাকশন",
+        add_task: "টাস্ক",
+        add_habit: "অভ্যাস",
+        add_expense: "খরচ",
+        tasks_and_planner: "টাস্ক ও প্ল্যানার",
+        habits_tracker: "অভ্যাস ট্র্যাকার",
+        more_modules: "আরও মডিউলসমূহ",
+        add: "যোগ করুন"
+      },
+      en: {
+        app_title: "LifeHub Pro",
+        nav_home: "Home",
+        nav_planner: "Planner",
+        nav_habits: "Habits",
+        nav_focus: "Focus",
+        nav_more: "More",
+        today_tasks: "Today's Tasks",
+        completed: "Completed",
+        habit_streak: "Habit Streak",
+        active_habits: "Active Habits",
+        daily_progress: "Daily Progress",
+        quick_actions: "Quick Actions",
+        add_task: "Task",
+        add_habit: "Habit",
+        add_expense: "Expense",
+        tasks_and_planner: "Tasks & Planner",
+        habits_tracker: "Habits Tracker",
+        more_modules: "More Modules",
+        add: "Add New"
+      }
+    };
+
+    let currentLang = localStorage.getItem('lifehub_lang') || 'bn';
+
+    // --- 2. INDEXEDDB DATABASE ENGINE ---
+    const DB_NAME = 'LifeHubDB';
+    const DB_VERSION = 1;
+    let dbInstance = null;
+
+    class StorageEngine {
+      static async init() {
+        return new Promise((resolve, reject) => {
+          const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+          request.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            const stores = ['tasks', 'habits', 'expenses', 'notes', 'health', 'islamic', 'settings'];
+            stores.forEach(store => {
+              if (!db.objectStoreNames.contains(store)) {
+                db.createObjectStore(store, { keyPath: 'id' });
+              }
+            });
+          };
+
+          request.onsuccess = (e) => {
+            dbInstance = e.target.result;
+            resolve(dbInstance);
+          };
+
+          request.onerror = (e) => reject(e);
+        });
+      }
+
+      static async put(storeName, item) {
+        return new Promise((resolve, reject) => {
+          const tx = dbInstance.transaction(storeName, 'readwrite');
+          const store = tx.objectStore(storeName);
+          const req = store.put(item);
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      static async getAll(storeName) {
+        return new Promise((resolve, reject) => {
+          const tx = dbInstance.transaction(storeName, 'readonly');
+          const store = tx.objectStore(storeName);
+          const req = store.getAll();
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      static async delete(storeName, id) {
+        return new Promise((resolve, reject) => {
+          const tx = dbInstance.transaction(storeName, 'readwrite');
+          const store = tx.objectStore(storeName);
+          const req = store.delete(id);
+          req.onsuccess = () => resolve();
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      static async exportJSON() {
+        const data = {};
+        const stores = ['tasks', 'habits', 'expenses', 'notes', 'health', 'islamic'];
+        for (const store of stores) {
+          data[store] = await this.getAll(store);
+        }
+        const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `LifeHub_Backup_${new Date().toISOString().slice(0,10)}.json`;
+        a.click();
+        Toast.show("ডাটা ব্যাকআপ এক্সপোর্ট করা হয়েছে");
+      }
+
+      static async importJSON(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = async (e) => {
+          try {
+            const data = JSON.parse(e.target.result);
+            for (const storeName in data) {
+              if (Array.isArray(data[storeName])) {
+                for (const item of data[storeName]) {
+                  await this.put(storeName, item);
+                }
+              }
+            }
+            Toast.show("ডাটা সফলভাবে রিস্টোর করা হয়েছে");
+            setTimeout(() => location.reload(), 1000);
+          } catch (err) {
+            Toast.show("অকার্যকর ব্যাকআপ ফাইল!", "danger");
+          }
+        };
+        reader.readAsText(file);
+      }
+    }
+
+    // --- 3. NAVIGATION & ROUTER ---
+    class Navigation {
+      static switchTab(viewId) {
+        document.querySelectorAll('.view-page').forEach(page => page.classList.remove('active'));
+        document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+
+        const targetPage = document.getElementById(viewId);
+        if (targetPage) targetPage.classList.add('active');
+
+        const navBtn = document.querySelector(`.nav-item[onclick*="${viewId}"]`);
+        if (navBtn) navBtn.classList.add('active');
+
+        window.scrollTo(0, 0);
+      }
+    }
+
+    // --- 4. MODAL SYSTEM ---
+    class ModalSystem {
+      static open(modalId) {
+        const modal = document.getElementById(modalId);
+        if (modal) modal.classList.add('active');
+      }
+
+      static close(modalId) {
+        const modal = document.getElementById(modalId);
+        if (modal) modal.classList.remove('active');
+      }
+    }
+
+    // --- 5. TOAST SYSTEM ---
+    class Toast {
+      static show(message, type = 'success') {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        toast.className = 'toast';
+        toast.innerHTML = `<span class="material-symbols-rounded" style="color:var(--${type})">info</span> <span>${message}</span>`;
+        container.appendChild(toast);
+        setTimeout(() => {
+          toast.style.opacity = '0';
+          setTimeout(() => toast.remove(), 300);
+        }, 2500);
+      }
+    }
+
+    // --- 6. POMODORO ENGINE ---
+    class PomodoroEngine {
+      static timer = null;
+      static secondsLeft = 25 * 60;
+      static isRunning = false;
+
+      static toggle() {
+        const btn = document.getElementById('btn-pomo-start');
+        if (this.isRunning) {
+          clearInterval(this.timer);
+          this.isRunning = false;
+          btn.innerHTML = `<span class="material-symbols-rounded">play_arrow</span> Start`;
+        } else {
+          this.isRunning = true;
+          btn.innerHTML = `<span class="material-symbols-rounded">pause</span> Pause`;
+          this.timer = setInterval(() => {
+            if (this.secondsLeft > 0) {
+              this.secondsLeft--;
+              this.updateDisplay();
+            } else {
+              clearInterval(this.timer);
+              Toast.show("ফোকাস সময় সমাপ্ত হয়েছে!");
+              this.isRunning = false;
+            }
+          }, 1000);
+        }
+      }
+
+      static reset() {
+        clearInterval(this.timer);
+        this.isRunning = false;
+        this.secondsLeft = 25 * 60;
+        this.updateDisplay();
+        document.getElementById('btn-pomo-start').innerHTML = `<span class="material-symbols-rounded">play_arrow</span> Start`;
+      }
+
+      static updateDisplay() {
+        const mins = Math.floor(this.secondsLeft / 60).toString().padStart(2, '0');
+        const secs = (this.secondsLeft % 60).toString().padStart(2, '0');
+        document.getElementById('pomodoro-timer-display').innerText = `${mins}:${secs}`;
+      }
+    }
+
+    // --- 7. ISLAMIC HUB ENGINE ---
+    class IslamicEngine {
+      static tasbihCount = 0;
+
+      static countTasbih() {
+        this.tasbihCount++;
+        document.getElementById('tasbih-count').innerText = this.tasbihCount;
+        if (navigator.vibrate) navigator.vibrate(30);
+      }
+
+      static resetTasbih() {
+        this.tasbihCount = 0;
+        document.getElementById('tasbih-count').innerText = 0;
+      }
+    }
+
+    // --- 8. MAIN LIFEHUB APP ENGINE ---
+    class LifeHub {
+      static async init() {
+        await StorageEngine.init();
+        this.applyLanguage();
+        this.loadDashboardData();
+        this.renderTasks();
+        this.renderHabits();
+        this.renderExpenses();
+        this.renderNotes();
+        
+        // Language Listener
+        document.getElementById('btn-lang-toggle').addEventListener('click', () => this.toggleLang());
+        document.getElementById('btn-setting-lang').addEventListener('click', () => this.toggleLang());
+
+        // Theme Listener
+        document.getElementById('btn-theme-toggle').addEventListener('click', () => this.toggleTheme());
+      }
+
+      static toggleLang() {
+        currentLang = currentLang === 'bn' ? 'en' : 'bn';
+        localStorage.setItem('lifehub_lang', currentLang);
+        this.applyLanguage();
+      }
+
+      static applyLanguage() {
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (i18n[currentLang][key]) {
+            el.innerText = i18n[currentLang][key];
+          }
+        });
+      }
+
+      static toggleTheme() {
+        const currentTheme = document.documentElement.getAttribute('data-theme');
+        const nextTheme = currentTheme === 'dark' ? 'light' : currentTheme === 'light' ? 'amoled' : 'dark';
+        document.documentElement.setAttribute('data-theme', nextTheme);
+        Toast.show(`থিম পরিবর্তিত: ${nextTheme.toUpperCase()}`);
+      }
+
+      static async loadDashboardData() {
+        // Date & Greeting
+        const now = new Date();
+        const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('dash-date').innerText = now.toLocaleDateString(currentLang === 'bn' ? 'bn-BD' : 'en-US', options);
+        
+        const hrs = now.getHours();
+        const greeting = hrs < 12 ? (currentLang === 'bn' ? 'শুভ সকাল! ☀️' : 'Good Morning! ☀️') :
+                         hrs < 18 ? (currentLang === 'bn' ? 'শুভ অপরাহ্ন! 🌤️' : 'Good Afternoon! 🌤️') :
+                         (currentLang === 'bn' ? 'শুভ সন্ধ্যা! 🌙' : 'Good Evening! 🌙');
+        document.getElementById('dash-greeting').innerText = greeting;
+
+        // Quotes
+        const quotes = [
+          { text: "আজকের দিনটি আপনার জীবনের এক নতুন সুযোগ।", author: "LifeHub" },
+          { text: "Small habits make a big difference over time.", author: "James Clear" }
+        ];
+        const q = quotes[Math.floor(Math.random() * quotes.length)];
+        document.getElementById('dash-quote-text').innerText = `"${q.text}"`;
+        document.getElementById('dash-quote-author').innerText = `- ${q.author}`;
+      }
+
+      // --- TASK MANAGEMENT ---
+      static async saveTask(e) {
+        e.preventDefault();
+        const title = document.getElementById('task-title-input').value;
+        const task = { id: Date.now().toString(), title, completed: false, createdAt: new Date() };
+        await StorageEngine.put('tasks', task);
+        document.getElementById('task-title-input').value = '';
+        ModalSystem.close('modal-task');
+        Toast.show("টাস্ক সফলভাবে যোগ করা হয়েছে");
+        this.renderTasks();
+      }
+
+      static async renderTasks() {
+        const tasks = await StorageEngine.getAll('tasks');
+        const container = document.getElementById('tasks-list');
+        container.innerHTML = '';
+
+        let completedCount = 0;
+        tasks.forEach(t => {
+          if (t.completed) completedCount++;
+          const el = document.createElement('div');
+          el.className = 'card list-item';
+          el.innerHTML = `
+            <div style="display:flex; align-items:center; gap:12px;">
+              <input type="checkbox" ${t.completed ? 'checked' : ''} onchange="LifeHub.toggleTask('${t.id}', this.checked)" style="width:20px; height:20px;">
+              <span style="${t.completed ? 'text-decoration:line-through; opacity:0.6;' : ''}">${t.title}</span>
+            </div>
+            <button class="btn btn-ghost btn-icon" onclick="LifeHub.deleteTask('${t.id}')"><span class="material-symbols-rounded" style="color:var(--danger)">delete</span></button>
+          `;
+          container.appendChild(el);
+        });
+
+        // Dashboard Stats Update
+        document.getElementById('dash-task-count').innerText = `${completedCount} / ${tasks.length}`;
+        const pct = tasks.length > 0 ? Math.round((completedCount / tasks.length) * 100) : 0;
+        document.getElementById('dash-progress-fill').style.width = `${pct}%`;
+        document.getElementById('dash-progress-percent').innerText = `${pct}%`;
+      }
+
+      static async toggleTask(id, status) {
+        const tasks = await StorageEngine.getAll('tasks');
+        const task = tasks.find(t => t.id === id);
+        if (task) {
+          task.completed = status;
+          await StorageEngine.put('tasks', task);
+          this.renderTasks();
+        }
+      }
+
+      static async deleteTask(id) {
+        await StorageEngine.delete('tasks', id);
+        this.renderTasks();
+        Toast.show("টাস্ক মুছে ফেলা হয়েছে");
+      }
+
+      // --- HABIT MANAGEMENT ---
+      static async saveHabit(e) {
+        e.preventDefault();
+        const title = document.getElementById('habit-title-input').value;
+        const habit = { id: Date.now().toString(), title, streak: 0, completedToday: false };
+        await StorageEngine.put('habits', habit);
+        document.getElementById('habit-title-input').value = '';
+        ModalSystem.close('modal-habit');
+        Toast.show("নতুন অভ্যাস যোগ করা হয়েছে");
+        this.renderHabits();
+      }
+
+      static async renderHabits() {
+        const habits = await StorageEngine.getAll('habits');
+        const container = document.getElementById('habits-list');
+        container.innerHTML = '';
+
+        habits.forEach(h => {
+          const el = document.createElement('div');
+          el.className = 'card list-item';
+          el.innerHTML = `
+            <div>
+              <strong>${h.title}</strong>
+              <p style="font-size:0.75rem; color:var(--text-muted);">স্ট্রাইক: ${h.streak} দিন</p>
+            </div>
+            <button class="btn ${h.completedToday ? 'btn-secondary' : 'btn-primary'}" onclick="LifeHub.toggleHabit('${h.id}')">
+              ${h.completedToday ? 'সম্পন্ন' : 'মার্ঁক করুন'}
+            </button>
+          `;
+          container.appendChild(el);
+        });
+
+        document.getElementById('dash-habit-streak').innerText = `${habits.length} Active`;
+      }
+
+      static async toggleHabit(id) {
+        const habits = await StorageEngine.getAll('habits');
+        const h = habits.find(item => item.id === id);
+        if (h) {
+          h.completedToday = !h.completedToday;
+          h.streak += h.completedToday ? 1 : -1;
+          if (h.streak < 0) h.streak = 0;
+          await StorageEngine.put('habits', h);
+          this.renderHabits();
+        }
+      }
+
+      // --- EXPENSE MANAGEMENT ---
+      static async saveExpense(e) {
+        e.preventDefault();
+        const title = document.getElementById('expense-title-input').value;
+        const amount = parseFloat(document.getElementById('expense-amount-input').value);
+        const exp = { id: Date.now().toString(), title, amount, date: new Date().toLocaleDateString() };
+        await StorageEngine.put('expenses', exp);
+        document.getElementById('expense-title-input').value = '';
+        document.getElementById('expense-amount-input').value = '';
+        ModalSystem.close('modal-expense');
+        Toast.show("খরচ এনট্রি সম্পন্ন হয়েছে");
+        this.renderExpenses();
+      }
+
+      static async renderExpenses() {
+        const expenses = await StorageEngine.getAll('expenses');
+        const container = document.getElementById('expense-list');
+        container.innerHTML = '';
+
+        let total = 0;
+        expenses.forEach(e => {
+          total += e.amount;
+          const el = document.createElement('div');
+          el.className = 'card list-item';
+          el.innerHTML = `
+            <div>
+              <strong>${e.title}</strong>
+              <p style="font-size:0.75rem; color:var(--text-muted);">${e.date}</p>
+            </div>
+            <span style="color:var(--danger); font-weight:600;">৳ ${e.amount.toFixed(2)}</span>
+          `;
+          container.appendChild(el);
+        });
+
+        document.getElementById('finance-total-expense').innerText = `৳ ${total.toFixed(2)}`;
+      }
+
+      // --- NOTES MANAGEMENT ---
+      static async saveNote(e) {
+        e.preventDefault();
+        const title = document.getElementById('note-title-input').value;
+        const body = document.getElementById('note-body-input').value;
+        const note = { id: Date.now().toString(), title, body, date: new Date().toLocaleDateString() };
+        await StorageEngine.put('notes', note);
+        document.getElementById('note-title-input').value = '';
+        document.getElementById('note-body-input').value = '';
+        ModalSystem.close('modal-note');
+        Toast.show("নোট সংরক্ষিত হয়েছে");
+        this.renderNotes();
+      }
+
+      static async renderNotes() {
+        const notes = await StorageEngine.getAll('notes');
+        const container = document.getElementById('notes-list');
+        container.innerHTML = '';
+
+        notes.forEach(n => {
+          const el = document.createElement('div');
+          el.className = 'card';
+          el.innerHTML = `
+            <div class="card-title">${n.title}</div>
+            <p style="font-size:0.85rem; color:var(--text-muted); margin:8px 0;">${n.body}</p>
+            <span style="font-size:0.7rem; color:var(--text-muted);">${n.date}</span>
+          `;
+          container.appendChild(el);
+        });
+      }
+
+      // --- HEALTH LOG ---
+      static waterConsumed = 0;
+      static addWater(amount) {
+        this.waterConsumed += amount;
+        document.getElementById('health-water-display').innerText = `${this.waterConsumed} / 2500 ml`;
+        Toast.show(`${amount}ml পানি যোগ করা হয়েছে`);
+      }
+    }
+
+    // --- INITIALIZE APPLICATION ON DOM LOAD ---
+    window.addEventListener('DOMContentLoaded', () => {
+      LifeHub.init();
+    });
+  </script>
+</body>
+</html>
